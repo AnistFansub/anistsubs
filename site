@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DiziWatch Clone</title>
+<style>
+/* --- Genel Ayarlar --- */
+body { margin:0; font-family:Arial, sans-serif; background-color:#0b0d12; color:#e6e9ef; }
+a { color:#e11d48; text-decoration:none; }
+a:hover { color:#7c3aed; }
+header { background: rgba(11,13,18,.9); padding:14px 24px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:100; }
+.logo { font-weight:bold; font-size:24px; transition: transform .2s; }
+.logo:hover { transform: scale(1.1); }
+nav a { margin-left:12px; padding:6px 12px; border-radius:8px; background:rgba(255,255,255,.05); transition: background .2s, transform .2s; }
+nav a:hover { background: rgba(225,29,72,.3); transform: scale(1.05); }
+.main { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px; padding:24px; }
+.card { background:#121520; border-radius:12px; overflow:hidden; box-shadow:0 6px 18px rgba(0,0,0,.35); cursor:pointer; display:flex; flex-direction:column; transition: transform .3s, box-shadow .3s; }
+.card:hover { transform: scale(1.05); box-shadow:0 12px 24px rgba(0,0,0,.5); }
+.card img { width:100%; aspect-ratio:3/4; object-fit:cover; transition: transform .3s; }
+.card img:hover { transform: scale(1.05); }
+.card-content { padding:12px; flex:1; display:flex; flex-direction:column; justify-content:space-between; }
+.card-title { font-weight:600; font-size:16px; margin:0 0 6px; }
+.card-label { font-size:12px; color:#98a2b3; }
+.player-container { margin-top:16px; position:relative; padding-top:56.25%; background:#000; border-radius:12px; }
+.player-container iframe, .player-container video { position:absolute; top:0; left:0; width:100%; height:100%; border-radius:12px; }
+footer { text-align:center; padding:24px; color:#98a2b3; border-top:1px solid rgba(255,255,255,.06); margin-top:24px; }
+.overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.95); display:flex; align-items:center; justify-content:center; z-index:1000; opacity:0; animation:fadeIn .3s forwards; }
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+.overlay-content { width:80%; max-width:900px; animation:slideUp .3s forwards; }
+@keyframes slideUp { from {transform: translateY(30px);} to {transform: translateY(0);} }
+.close-btn { margin-top:12px; padding:6px 12px; border:none; border-radius:8px; background:#e11d48; color:#fff; cursor:pointer; transition: background .2s, transform .2s; }
+.close-btn:hover { background:#7c3aed; transform: scale(1.05); }
+</style>
+</head>
+<body>
+<header>
+<div class="logo">DiziWatch Clone</div>
+<nav>
+<a href="#">Anasayfa</a>
+<a href="#">Kategoriler</a>
+<a href="#">Ara</a>
+</nav>
+</header>
+<main class="main" id="anime-list">
+<!-- Kartlar JS ile yüklenecek -->
+</main>
+<footer>© DiziWatch Clone - Anime/Dizi sitesi</footer>
+
+<script>
+// Örnek anime/dizi listesi
+const animes = [
+  {title:"Attack on Titan", label:"Shounen", img:"https://via.placeholder.com/220x300", video:"https://www.w3schools.com/html/mov_bbb.mp4"},
+  {title:"Naruto", label:"Shounen", img:"https://via.placeholder.com/220x300", video:"https://www.w3schools.com/html/mov_bbb.mp4"},
+  {title:"Demon Slayer", label:"Shounen", img:"https://via.placeholder.com/220x300", video:"https://www.w3schools.com/html/mov_bbb.mp4"}
+];
+
+const container = document.getElementById('anime-list');
+animes.forEach(anime => {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `
+    <img src="${anime.img}" alt="${anime.title}">
+    <div class="card-content">
+      <h2 class="card-title">${anime.title}</h2>
+      <div class="card-label">${anime.label}</div>
+    </div>
+  `;
+  card.onclick = () => showPlayer(anime);
+  container.appendChild(card);
+});
+
+function showPlayer(anime) {
+  const overlay = document.createElement('div');
+  overlay.className='overlay';
+  overlay.innerHTML = `
+    <div class='overlay-content'>
+      <h2 style='color:#e6e9ef'>${anime.title}</h2>
+      <div class='player-container'>
+        <video src='${anime.video}' controls autoplay></video>
+      </div>
+      <button class='close-btn'>Kapat</button>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+  overlay.querySelector('.close-btn').onclick = () => overlay.remove();
+}
+</script>
+</body>
+</html>
